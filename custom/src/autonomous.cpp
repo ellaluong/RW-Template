@@ -78,6 +78,20 @@ void exampleAuton2() {
   turnToAngle(180, 800, true);
 }
 
+void auton_route1(){
+  Pneumatic1.set(false);
+  RightToggle.spin(fwd, 12, volt);
+  moveToPoint(24, 24, 1, 2000, false);
+  turnToAngle(-90, 800, true);
+  RightDR4B.spin(fwd, 12, volt);
+  LeftDR4B.spin(fwd, 12, volt);
+  moveToPoint(30, 0, 1, 2000, false);
+  RightDR4B.spin(reverse, 12, volt);
+  LeftDR4B.spin(reverse, 12, volt);
+  Pneumatic1.set(true);
+  moveToPoint(0, 0, -1, 2000, false);
+}
+
 double arm_pid_target = 0, arm_load_target = 60, arm_store_target = 250, arm_score_target = 470;
 
 /*
